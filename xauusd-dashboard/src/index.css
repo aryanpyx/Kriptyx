@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #242424;
+  --color-border: #2a2a2a;
+  --color-accent: #facc15;
+  --color-text: #e5e5e5;
+  --color-text-muted: #737373;
+  --color-buy: #22c55e;
+  --color-sell: #ef4444;
+  --color-tp1: #22c55e;
+  --color-tp2: #16a34a;
+  --color-sl: #ef4444;
+  --color-entry: #facc15;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-[#2a2a2a] bg-[#1a1a1a] p-4;
+  }
+
+  .btn {
+    @apply rounded px-3 py-1 text-sm font-medium transition-colors duration-150;
+  }
+
+  .btn-active {
+    @apply bg-[#facc15] text-black;
+  }
+
+  .btn-inactive {
+    @apply bg-[#242424] text-[#737373] hover:bg-[#2a2a2a] hover:text-[#e5e5e5];
+  }
+
+  .label-mono {
+    @apply font-mono text-xs text-[#737373] uppercase tracking-wider;
+  }
+
+  .value-mono {
+    @apply font-mono text-sm text-[#e5e5e5];
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes signal-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+.pulse-live {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.signal-glow {
+  animation: signal-pulse 2s ease-out infinite;
+}
