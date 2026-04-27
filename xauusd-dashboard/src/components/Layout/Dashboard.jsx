@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback } from 'react'
 import Sidebar from './Sidebar'
 import CandleChart from '../Chart/CandleChart'
 import TimeframeSelector from '../Chart/TimeframeSelector'
@@ -8,17 +8,14 @@ import ConnectionStatus from '../Status/ConnectionStatus'
 import PriceTicket from '../Status/PriceTicket'
 import useSignalStore from '../../store/signalStore'
 
-export default function Dashboard() {
-  const wsRef = useRef(null)
+export default function Dashboard({ wsRef }) {
   const { brokerOffsetHours, setBrokerOffset } = useSignalStore()
 
   const handleTimeframeChange = useCallback((tf) => {
-    // If we have a live WS reference (passed in from App via context or ref), send request
-    // Falls back gracefully if WS not available
-    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+    if (wsRef?.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: 'subscribe', timeframe: tf }))
     }
-  }, [])
+  }, [wsRef])
 
   return (
     <div className="flex w-full h-full overflow-hidden">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { createChart, CandlestickSeries } from 'lightweight-charts'
+import { createChart } from 'lightweight-charts'
 import useSignalStore from '../../store/signalStore'
 import useLevelPersistence from '../../hooks/useLevelPersistence'
 
@@ -64,7 +64,7 @@ export default function CandleChart() {
       height: containerRef.current.clientHeight,
     })
 
-    const candleSeries = chart.addSeries(CandlestickSeries, CANDLE_OPTIONS)
+    const candleSeries = chart.addCandlestickSeries(CANDLE_OPTIONS)
     chartRef.current = chart
     candleSeriesRef.current = candleSeries
     setChartApi(chart)

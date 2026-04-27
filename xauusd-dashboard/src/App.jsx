@@ -4,12 +4,12 @@ import useSignalDetector from './hooks/useSignalDetector'
 import Dashboard from './components/Layout/Dashboard'
 
 export default function App() {
-  useWebSocket()
+  const wsRef = useWebSocket()
   useSignalDetector()
 
   return (
     <div className="app">
-      <Dashboard />
+      <Dashboard wsRef={wsRef} />
     </div>
   )
 }
